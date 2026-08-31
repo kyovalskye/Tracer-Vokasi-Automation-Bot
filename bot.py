@@ -10,8 +10,9 @@ import time
 FILE_EXCEL = "data.xlsx"
 BASE_URL = "https://tracervokasi.kemendikdasmen.go.id"
 
-# Mulai dari nama pertama di excel (produksi full)
-TARGET_NAMA = "Achmad Ilham Fadhil Maulidy"
+# Mulai dari nama ini. Semua baris DI ATAS target diabaikan, dari target sampai habis diproses.
+# Ubah TARGET_NAMA sesuai titik mulai yang diinginkan.
+TARGET_NAMA = "Atha Iqbal Ramadhan"
 
 # False = jalan otomatis full tanpa jeda ENTER
 KONFIRMASI_SEBELUM_SUBMIT = False
@@ -709,8 +710,9 @@ with sync_playwright() as p:
             if nama.lower() == TARGET_NAMA.lower():
                 mulai_proses = True
                 print(f"\n✓ TARGET DITEMUKAN: {nama} (baris {excel_row})")
+                print(f"  → Mulai proses dari sini sampai habis. Yang di atas diabaikan.\n")
             else:
-                continue
+                continue  # abaikan semua nama di atas TARGET_NAMA
 
         if len(values) < 14:
             print(f"⚠️ Baris {excel_row} data tidak lengkap, dilewati.")
